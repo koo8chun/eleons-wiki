@@ -363,4 +363,157 @@ def articles():
         ],
     )
 
+    A["/guides/eleons-free-rewards/"] = dict(
+        nav="/guides/",
+        crumbs=[("/", "Home"), ("/guides/", "Guides"), ("#", "Free rewards")],
+        title="Eleons Free Rewards: Petal Coins, Chests & Shop Freebies",
+        description="How to earn free Petal Coins and items in Eleons without codes — daily quests, route chests, Mega Chest, healing trees.",
+        h1="Free Rewards Without Codes",
+        sections=[
+            ("Why this page exists", """
+<p>There are still <strong>no confirmed promo codes</strong> (<a href="/codes/">codes page</a>). Launch guides agree you can still farm a lot of free currency and mats every session.</p>
+"""),
+            ("Petal Coins from quests", """
+<p>Clear <strong>daily and weekly quests</strong> first. Community write-ups put the launch ceiling around <strong>~76 Petal Coins per day</strong> across both sets (your own total can be lower). Spend them on Fallen Petal / Petal Egg event rewards when the shop shows them.</p>
+<p>Some quests send you into <strong>Route Survival</strong> (unlocks after Lush Longtrail). Survival gives no EXP, fleeing costs HP, and the third flee ends the run — bring potions and a full leveled party.</p>
+"""),
+            ("Chests and trees", """
+<ul>
+<li><strong>Route chests</strong> — refill about every 10 minutes.</li>
+<li><strong>Mega Chest</strong> — Bloombright Ruins near the waterfall; about every 20 minutes.</li>
+<li><strong>Healing trees</strong> — full party heal, about every 10 minutes per route.</li>
+<li><strong>Special Shop → Free rewards</strong> row — check whenever you visit the hub.</li>
+</ul>
+"""),
+            ("Early Access mail", """
+<p>EA Keepers reported a one-time thank-you mail (example contents from guides: Petal Coins, Heal Potions, FloraPlates / Advanced FloraPlates). Public Beta players should not expect the same mail.</p>
+"""),
+        ],
+        related_links=[
+            ("/codes/", "Codes"),
+            ("/eleons/petulip/", "Petulip"),
+            ("/guides/eleons-beginner-guide/", "Beginner guide"),
+        ],
+    )
+
+    A["/eleons/leaftid/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Leaftid")],
+        title="Leaftid Eleons Guide: Orchardgami Line",
+        description="Leaftid in Eleons — common Bug/Flora catch, evolution levels, and why guides recommend training it early.",
+        h1="Leaftid",
+        sections=[
+            ("Why catch it", """
+<p><strong>Leaftid</strong> is the “everywhere” early common. It evolves toward the <strong>Orchugami / Orchardgami</strong> line (Bug / Flora) and shows up constantly in week-one tier chatter as a safe XP sink that still finishes strong.</p>
+"""),
+            ("Play notes", """
+<ul>
+<li>Evolve around Lv.14 for the mid form (check in-game for exact gates).</li>
+<li>Pairs well with a Fire starter for coverage holes.</li>
+<li>Don’t burn Ultimate Plates on it — Hexa / FloraPlate is enough when HP is low.</li>
+</ul>
+"""),
+        ],
+        related_links=[
+            ("/tier-list/", "Tier list"),
+            ("/eleons/freever/", "Freever"),
+            ("/guides/eleons-beginner-guide/", "Beginner guide"),
+        ],
+    )
+
+    A["/eleons/morfur/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Morfur")],
+        title="Morfur Eleons: Location & Evolution Overview",
+        description="Morfur in Eleons — Bloombright Ruins spawn, catch tips, and link to the full 16-form star guide.",
+        h1="Morfur",
+        sections=[
+            ("Snapshot", """
+<p>Rare wild in <strong>Bloombright Ruins</strong> (~Lv.14–16, up to ~3%). Low catch rate — Sleep + Advanced FloraPlate. Evolves at <strong>Lv.38</strong> with crafted stars into ~16 forms.</p>
+<p>Full comparison (Morblitz, Morthorn, Morsplit…): <a href="/guides/eleons-morfur-guide/">Morfur evolution guide</a>.</p>
+"""),
+        ],
+        related_links=[
+            ("/guides/eleons-morfur-guide/", "Full Morfur guide"),
+            ("/guides/eleons-catching-guide/", "Catching"),
+            ("/tier-list/", "Tier list"),
+        ],
+    )
+
+    A["/eleons/scoraptor/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Scoraptor")],
+        title="Scoraptor Eleons: Fire Starter Line",
+        description="Scoraptor starter guide — why it wins the first gym, evolution to Scorvern, and early coverage tips.",
+        h1="Scoraptor",
+        sections=[
+            ("Role", """
+<p>Fire starter. Best pick for <strong>Dream Keeper Marin</strong> (Flora gym). Line: Scoraptor → Scovello (~Lv.16) → <strong>Scorvern</strong> (Fire / Electric), a frequent S-tier final.</p>
+"""),
+            ("Coverage hole", """
+<p>Struggles into Water / Earth early — grab Flora or Electric wilds (Leaftid, Globorite/Zapfee) so you are not soft-locked on the next wall.</p>
+"""),
+        ],
+        related_links=[
+            ("/starters/", "All starters"),
+            ("/guides/eleons-first-gym/", "First gym"),
+            ("/tier-list/", "Tier list"),
+        ],
+    )
+
+    A["/eleons/cascub/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Cascub")],
+        title="Cascub Eleons: Water Starter to Excalibear",
+        description="Cascub Water starter — bulk, Samurain, Excalibear final, and why the first gym is harder.",
+        h1="Cascub",
+        sections=[
+            ("Role", """
+<p>Water starter with a knight final: Cascub → Samurain (~Lv.16) → <strong>Excalibear</strong> (Water / Metal). Bulkier than Scoraptor, but Marin’s Flora gym is an uphill fight — overlevel and pack Fire / Bug answers.</p>
+"""),
+        ],
+        related_links=[
+            ("/starters/", "Starters"),
+            ("/guides/eleons-first-gym/", "First gym"),
+            ("/tier-list/", "Tier list"),
+        ],
+    )
+
+    A["/eleons/vinuki/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Vinuki")],
+        title="Vinuki Eleons: Flora Starter to Floruxie",
+        description="Vinuki Flora starter — Tynooki and Floruxie line, early weaknesses, and sustain notes.",
+        h1="Vinuki",
+        sections=[
+            ("Role", """
+<p>Flora starter (leaf-eared tanuki). Path toward <strong>Floruxie</strong> (Flora / Psychic). Tankier sustain fantasy, but early Bug / Flora matchups hurt — bring a Fire friend before the gym.</p>
+"""),
+        ],
+        related_links=[
+            ("/starters/", "Starters"),
+            ("/eleons/scoraptor/", "Scoraptor"),
+            ("/type-chart/", "Type chart"),
+        ],
+    )
+
+    A["/eleons/petulip/"] = dict(
+        nav="/eleons/",
+        crumbs=[("/", "Home"), ("/eleons/", "All Eleons"), ("#", "Petulip")],
+        title="Petulip Eleons: Mythical Petal Egg Line",
+        description="Petulip Mythical in Eleons — Fallen Petal event, Petal Coins, and Liligard final notes.",
+        h1="Petulip",
+        sections=[
+            ("Event Mythical", """
+<p><strong>Petulip</strong> is the Flora Mythical tied to the <strong>Fallen Petal / Petal Egg</strong> launch event. Guides point Petal Coins from daily quests at eggs that can hatch Petulip — then the line continues toward <strong>Liligard</strong> (Flora / Metal), an S-tier name on many lists.</p>
+<p>Farm coins without codes: <a href="/guides/eleons-free-rewards/">free rewards guide</a>.</p>
+"""),
+        ],
+        related_links=[
+            ("/guides/eleons-free-rewards/", "Free rewards"),
+            ("/codes/", "Codes"),
+            ("/tier-list/", "Tier list"),
+        ],
+    )
+
     return A

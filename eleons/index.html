@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All Eleons List: Pedia Names, Types &amp; Evolutions</title>
-<meta name="description" content="List of Eleons in the Roblox Beta — starters, Freever, Mythicals, Legendaries, and trending names like Valograr.">
+<meta name="description" content="Searchable list of Eleons in the Roblox Beta — starters, Freever, Morfur, Mythicals, Legendaries, and trending names.">
 <link rel="canonical" href="https://eleons-wiki.online/eleons/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1B4D3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eleons Wiki">
 <meta property="og:title" content="All Eleons List: Pedia Names, Types &amp; Evolutions">
-<meta property="og:description" content="List of Eleons in the Roblox Beta — starters, Freever, Mythicals, Legendaries, and trending names like Valograr.">
+<meta property="og:description" content="Searchable list of Eleons in the Roblox Beta — starters, Freever, Morfur, Mythicals, Legendaries, and trending names.">
 <meta property="og:url" content="https://eleons-wiki.online/eleons/">
 <meta property="og:image" content="https://eleons-wiki.online/images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="All Eleons List: Pedia Names, Types &amp; Evolutions">
-<meta name="twitter:description" content="List of Eleons in the Roblox Beta — starters, Freever, Mythicals, Legendaries, and trending names like Valograr.">
+<meta name="twitter:description" content="Searchable list of Eleons in the Roblox Beta — starters, Freever, Morfur, Mythicals, Legendaries, and trending names.">
 <meta name="twitter:image" content="https://eleons-wiki.online/images/hero.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;550;650;700&display=swap" rel="stylesheet">
@@ -33,9 +34,12 @@
       <img class="brand-mark" src="/images/icon.jpg" width="36" height="36" alt="" />
       <span class="brand-name">Eleons Wiki</span>
     </a>
-    <nav class="nav-desktop" aria-label="Primary"><a href="/eleons/" aria-current="page">All Eleons</a><a href="/tier-list/">Tier List</a><a href="/type-chart/">Type Chart</a><a href="/starters/">Starters</a><a href="/guides/">Guides</a><a href="/discord/">Discord</a><a href="/release/">Release</a></nav><button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button><div class="header-right" aria-hidden="true"></div>
+    <nav class="nav-desktop" aria-label="Primary"><a href="/eleons/" aria-current="page">All Eleons</a><a href="/tier-list/">Tier List</a><a href="/type-chart/">Type Chart</a><a href="/starters/">Starters</a><a href="/guides/">Guides</a><a href="/codes/">Codes</a><a href="/faq/">FAQ</a></nav><button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    <div class="header-right">
+      <a class="btn search-btn" href="/search/">Search</a>
+    </div>
   </div>
-  <nav id="mobile-nav" class="nav-mobile" data-nav-mobile aria-label="Mobile"><a href="/eleons/" aria-current="page">All Eleons</a><a href="/tier-list/">Tier List</a><a href="/type-chart/">Type Chart</a><a href="/starters/">Starters</a><a href="/guides/">Guides</a><a href="/discord/">Discord</a><a href="/release/">Release</a></nav>
+  <nav id="mobile-nav" class="nav-mobile" data-nav-mobile aria-label="Mobile"><a href="/eleons/" aria-current="page">All Eleons</a><a href="/tier-list/">Tier List</a><a href="/type-chart/">Type Chart</a><a href="/starters/">Starters</a><a href="/guides/">Guides</a><a href="/codes/">Codes</a><a href="/faq/">FAQ</a><a href="/search/">Search</a><a href="/discord/">Discord</a><a href="/release/">Release</a></nav>
 </header>
 <main id="main-content" class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>All Eleons</span></nav>
@@ -45,24 +49,33 @@
   <div class="hero-copy">
     <p class="updated" style="color:rgba(243,250,246,.75)">Updated 2026-12-23</p>
     <h1>All Eleons</h1>
-    <p class="lede">Searchable seed list for the Beta Pedia — starters, Freever, Mythicals, and other names people are hunting right now.</p>
+    <p class="lede">Filterable Beta Pedia seed — 30 named entries with starters, Freever, Morfur forms, Mythicals, and Trends stubs.</p>
   </div>
 </section>
 <aside class="ad-slot leader" aria-hidden="true">Advertisement</aside>
 <section class="section">
-  <div class="quick"><strong>Tip:</strong> In-game Pedia shows ~139 slots. This table is a wiki seed, not a datamine dump. Cross-check types in battle.</div>
+  <div class="quick"><strong>Tip:</strong> In-game Pedia shows ~139 slots. This table is a wiki seed. Cross-check types in battle.</div>
+  <label class="filter-bar" for="eleon-filter">
+    <span>Filter list</span>
+    <input id="eleon-filter" type="search" placeholder="Try Freever, Mythical, Frost…" data-eleon-filter autocomplete="off" />
+  </label>
+  <p class="filter-meta" data-eleon-count></p>
   <div class="table-wrap"><table><thead><tr><th>Eleon</th><th>Types</th><th>Rarity</th><th>Notes</th></tr></thead><tbody>
-  <tr><td>Scoraptor</td><td>Fire</td><td>Starter</td><td>Chosen at start → Scovello → Scorvern</td></tr><tr><td>Cascub</td><td>Water</td><td>Starter</td><td>Chosen at start → Samurain → Excalibear</td></tr><tr><td>Vinuki</td><td>Flora</td><td>Starter</td><td>Chosen at start → Tynooki → Floruxie</td></tr><tr><td><a href="/eleons/freever/">Freever</a></td><td>Frost / Martial</td><td>Common</td><td>Early catch → Brawlcicle</td></tr><tr><td>Leaftid</td><td>Bug / Flora</td><td>Common</td><td>Common wild → Orchugami line</td></tr><tr><td>Kindernal</td><td>Fire / Air</td><td>Common</td><td>Line → Flitchili → Quinferno</td></tr><tr><td>Decompear</td><td>Flora / Toxic</td><td>Rare</td><td>Lush Longtrail → Pestipith</td></tr><tr><td>Globorite</td><td>Electric / Earth</td><td>Common</td><td>→ Magnatlas</td></tr><tr><td>Morfur</td><td>Varies</td><td>Rare</td><td>Many star / stone branch forms</td></tr><tr><td>Petulip</td><td>Flora</td><td>Mythical</td><td>Petal Egg / event line</td></tr><tr><td>Liligard</td><td>Flora / Metal</td><td>Mythical</td><td>Petulip line final</td></tr><tr><td>Serrukey</td><td>Metal / Martial</td><td>Mythical</td><td>High-end hunt</td></tr><tr><td>Puppetear</td><td>Soul</td><td>Mythical</td><td>Secret quest → Jestear path</td></tr><tr><td>Swordvereign</td><td>Earth / Metal</td><td>Legendary</td><td>Legendary hunt</td></tr><tr><td>Brawlcicle</td><td>Frost / Martial</td><td>Apex / evolved</td><td>Freever final / Apex fights</td></tr><tr><td>Excalibear</td><td>Water / Metal</td><td>Rare</td><td>Cascub final form</td></tr><tr><td>Scorvern</td><td>Fire / Electric</td><td>Rare</td><td>Scoraptor final form</td></tr><tr><td>Floruxie</td><td>Flora / Psychic</td><td>Rare</td><td>Vinuki final form</td></tr><tr><td><a href="/eleons/valograr/">Valograr</a></td><td>TBD</td><td>Trending</td><td>Stub — confirm in live Pedia</td></tr>
+  <tr data-eleon-row data-filter="scoraptor fire starter chosen at start → scovello → scorvern"><td><a href="/eleons/scoraptor/">Scoraptor</a></td><td>Fire</td><td>Starter</td><td>Chosen at start → Scovello → Scorvern</td></tr><tr data-eleon-row data-filter="cascub water starter chosen at start → samurain → excalibear"><td><a href="/eleons/cascub/">Cascub</a></td><td>Water</td><td>Starter</td><td>Chosen at start → Samurain → Excalibear</td></tr><tr data-eleon-row data-filter="vinuki flora starter chosen at start → tynooki → floruxie"><td><a href="/eleons/vinuki/">Vinuki</a></td><td>Flora</td><td>Starter</td><td>Chosen at start → Tynooki → Floruxie</td></tr><tr data-eleon-row data-filter="freever frost / martial common early catch → brawlcicle"><td><a href="/eleons/freever/">Freever</a></td><td>Frost / Martial</td><td>Common</td><td>Early catch → Brawlcicle</td></tr><tr data-eleon-row data-filter="brawlcicle frost / martial apex / evolved freever final / apex fights"><td><a href="/eleons/freever/">Brawlcicle</a></td><td>Frost / Martial</td><td>Apex / evolved</td><td>Freever final / Apex fights</td></tr><tr data-eleon-row data-filter="leaftid bug / flora common common wild → orchugami line"><td><a href="/eleons/leaftid/">Leaftid</a></td><td>Bug / Flora</td><td>Common</td><td>Common wild → Orchugami line</td></tr><tr data-eleon-row data-filter="orchardgami bug / flora common leaftid final form"><td><a href="/eleons/leaftid/">Orchardgami</a></td><td>Bug / Flora</td><td>Common</td><td>Leaftid final form</td></tr><tr data-eleon-row data-filter="kindernal fire / air common line → flitchili → quinferno"><td>Kindernal</td><td>Fire / Air</td><td>Common</td><td>Line → Flitchili → Quinferno</td></tr><tr data-eleon-row data-filter="quinferno fire / air common kindernal final — s-tier lists"><td>Quinferno</td><td>Fire / Air</td><td>Common</td><td>Kindernal final — S-tier lists</td></tr><tr data-eleon-row data-filter="decompear flora / toxic rare lush longtrail → pestipith"><td>Decompear</td><td>Flora / Toxic</td><td>Rare</td><td>Lush Longtrail → Pestipith</td></tr><tr data-eleon-row data-filter="pestipith flora / toxic rare early s-tier evolution"><td>Pestipith</td><td>Flora / Toxic</td><td>Rare</td><td>Early S-tier evolution</td></tr><tr data-eleon-row data-filter="globorite electric / earth common → magnatlas · para stick"><td>Globorite</td><td>Electric / Earth</td><td>Common</td><td>→ Magnatlas · para stick</td></tr><tr data-eleon-row data-filter="magnatlas electric / earth common globorite final"><td>Magnatlas</td><td>Electric / Earth</td><td>Common</td><td>Globorite final</td></tr><tr data-eleon-row data-filter="zapfee bug / electric uncommon status / stingadin line"><td>Zapfee</td><td>Bug / Electric</td><td>Uncommon</td><td>Status / Stingadin line</td></tr><tr data-eleon-row data-filter="morfur varies rare bloombright · 16 star forms"><td><a href="/eleons/morfur/">Morfur</a></td><td>Varies</td><td>Rare</td><td>Bloombright · 16 star forms</td></tr><tr data-eleon-row data-filter="morblitz fire rare morfur ember star — best overall"><td><a href="/eleons/morfur/">Morblitz</a></td><td>Fire</td><td>Rare</td><td>Morfur Ember Star — best overall</td></tr><tr data-eleon-row data-filter="morthorn flora rare morfur foliage star"><td><a href="/eleons/morfur/">Morthorn</a></td><td>Flora</td><td>Rare</td><td>Morfur Foliage Star</td></tr><tr data-eleon-row data-filter="morsplit dark rare morfur eclipse star · bosses"><td><a href="/eleons/morfur/">Morsplit</a></td><td>Dark</td><td>Rare</td><td>Morfur Eclipse Star · bosses</td></tr><tr data-eleon-row data-filter="petulip flora mythical petal egg / fallen petal event"><td><a href="/eleons/petulip/">Petulip</a></td><td>Flora</td><td>Mythical</td><td>Petal Egg / Fallen Petal event</td></tr><tr data-eleon-row data-filter="liligard flora / metal mythical petulip line final"><td><a href="/eleons/petulip/">Liligard</a></td><td>Flora / Metal</td><td>Mythical</td><td>Petulip line final</td></tr><tr data-eleon-row data-filter="serrukey metal / martial mythical high-end hunt"><td>Serrukey</td><td>Metal / Martial</td><td>Mythical</td><td>High-end hunt</td></tr><tr data-eleon-row data-filter="puppetear soul mythical secret quest → jestear"><td>Puppetear</td><td>Soul</td><td>Mythical</td><td>Secret quest → Jestear</td></tr><tr data-eleon-row data-filter="jestear dark mythical puppetear secret path"><td>Jestear</td><td>Dark</td><td>Mythical</td><td>Puppetear secret path</td></tr><tr data-eleon-row data-filter="swordvereign earth / metal legendary legendary hunt"><td>Swordvereign</td><td>Earth / Metal</td><td>Legendary</td><td>Legendary hunt</td></tr><tr data-eleon-row data-filter="excalibear water / metal rare cascub final form"><td><a href="/eleons/cascub/">Excalibear</a></td><td>Water / Metal</td><td>Rare</td><td>Cascub final form</td></tr><tr data-eleon-row data-filter="scorvern fire / electric rare scoraptor final form"><td><a href="/eleons/scoraptor/">Scorvern</a></td><td>Fire / Electric</td><td>Rare</td><td>Scoraptor final form</td></tr><tr data-eleon-row data-filter="floruxie flora / psychic rare vinuki final form"><td><a href="/eleons/vinuki/">Floruxie</a></td><td>Flora / Psychic</td><td>Rare</td><td>Vinuki final form</td></tr><tr data-eleon-row data-filter="chordapillar bug / fairy common evolves ~lv.9 → symphonifly"><td>Chordapillar</td><td>Bug / Fairy</td><td>Common</td><td>Evolves ~Lv.9 → Symphonifly</td></tr><tr data-eleon-row data-filter="symphonifly bug / fairy common chordapillar final"><td>Symphonifly</td><td>Bug / Fairy</td><td>Common</td><td>Chordapillar final</td></tr><tr data-eleon-row data-filter="valograr tbd trending trends stub — confirm in pedia"><td><a href="/eleons/valograr/">Valograr</a></td><td>TBD</td><td>Trending</td><td>Trends stub — confirm in Pedia</td></tr>
   </tbody></table></div>
 </section>
 <section class="section">
   <h2>Featured pages</h2>
-  <div class="grid grid-2">
+  <div class="grid grid-3">
     <a class="card" href="/eleons/freever/"><h3>Freever</h3><p>Early S-tier path into Brawlcicle.</p><p class="meta">Hot search</p></a>
-    <a class="card" href="/eleons/valograr/"><h3>Valograr</h3><p>Trends stub — filled as Beta confirms data.</p><p class="meta">Trending</p></a>
+    <a class="card" href="/eleons/leaftid/"><h3>Leaftid</h3><p>Everywhere common → Orchardgami.</p><p class="meta">Early catch</p></a>
+    <a class="card" href="/eleons/morfur/"><h3>Morfur</h3><p>Sixteen star forms from Bloombright.</p><p class="meta">Branch evo</p></a>
+    <a class="card" href="/eleons/petulip/"><h3>Petulip</h3><p>Fallen Petal / Petal Egg Mythical.</p><p class="meta">Event</p></a>
+    <a class="card" href="/eleons/scoraptor/"><h3>Scoraptor</h3><p>Best first-gym starter line.</p><p class="meta">Starter</p></a>
+    <a class="card" href="/eleons/valograr/"><h3>Valograr</h3><p>Trends stub — confirm in live Pedia.</p><p class="meta">Trending</p></a>
   </div>
 </section>
-<section class="section"><h2>Related guides</h2><div class="grid grid-2"><a class="card" href="/tier-list/"><h3>Tier list</h3><p class="meta">Continue reading</p></a><a class="card" href="/type-chart/"><h3>Type chart</h3><p class="meta">Continue reading</p></a><a class="card" href="/starters/"><h3>Starters</h3><p class="meta">Continue reading</p></a></div></section>
+<section class="section"><h2>Related guides</h2><div class="grid grid-2"><a class="card" href="/tier-list/"><h3>Tier list</h3><p class="meta">Continue reading</p></a><a class="card" href="/type-chart/"><h3>Type chart</h3><p class="meta">Continue reading</p></a><a class="card" href="/starters/"><h3>Starters</h3><p class="meta">Continue reading</p></a><a class="card" href="/search/"><h3>Site search</h3><p class="meta">Continue reading</p></a></div></section>
 
 </main>
 <footer class="site-footer">
@@ -76,6 +89,9 @@
       <a href="/discord/">Discord</a>
       <a href="/release/">Release</a>
       <a href="/codes/">Codes</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/search/">Search</a>
+      <a href="/discord/">Discord</a>
       <a href="/community/">Community</a>
       <a href="/about/">About</a>
       <a href="/privacy-policy/">Privacy</a>

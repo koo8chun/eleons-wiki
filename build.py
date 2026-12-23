@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 from html import escape
 from pathlib import Path
 
@@ -22,8 +23,8 @@ NAV = [
     ("/type-chart/", "Type Chart"),
     ("/starters/", "Starters"),
     ("/guides/", "Guides"),
-    ("/discord/", "Discord"),
-    ("/release/", "Release"),
+    ("/codes/", "Codes"),
+    ("/faq/", "FAQ"),
 ]
 
 TYPES_17 = [
@@ -80,25 +81,38 @@ MATCHUPS = {
     ("Basic", "Metal"): 0.5, ("Basic", "Soul"): 0,
 }
 
+# name, types, rarity, note, optional detail slug under /eleons/<slug>/
 ELEONS_SEED = [
-    ("Scoraptor", "Fire", "Starter", "Chosen at start → Scovello → Scorvern"),
-    ("Cascub", "Water", "Starter", "Chosen at start → Samurain → Excalibear"),
-    ("Vinuki", "Flora", "Starter", "Chosen at start → Tynooki → Floruxie"),
-    ("Freever", "Frost / Martial", "Common", "Early catch → Brawlcicle"),
-    ("Leaftid", "Bug / Flora", "Common", "Common wild → Orchugami line"),
-    ("Kindernal", "Fire / Air", "Common", "Line → Flitchili → Quinferno"),
-    ("Decompear", "Flora / Toxic", "Rare", "Lush Longtrail → Pestipith"),
-    ("Globorite", "Electric / Earth", "Common", "→ Magnatlas"),
-    ("Morfur", "Varies", "Rare", "Many star / stone branch forms"),
-    ("Petulip", "Flora", "Mythical", "Petal Egg / event line"),
-    ("Liligard", "Flora / Metal", "Mythical", "Petulip line final"),
-    ("Serrukey", "Metal / Martial", "Mythical", "High-end hunt"),
-    ("Puppetear", "Soul", "Mythical", "Secret quest → Jestear path"),
-    ("Swordvereign", "Earth / Metal", "Legendary", "Legendary hunt"),
-    ("Brawlcicle", "Frost / Martial", "Apex / evolved", "Freever final / Apex fights"),
-    ("Excalibear", "Water / Metal", "Rare", "Cascub final form"),
-    ("Scorvern", "Fire / Electric", "Rare", "Scoraptor final form"),
-    ("Floruxie", "Flora / Psychic", "Rare", "Vinuki final form"),
+    ("Scoraptor", "Fire", "Starter", "Chosen at start → Scovello → Scorvern", "scoraptor"),
+    ("Cascub", "Water", "Starter", "Chosen at start → Samurain → Excalibear", "cascub"),
+    ("Vinuki", "Flora", "Starter", "Chosen at start → Tynooki → Floruxie", "vinuki"),
+    ("Freever", "Frost / Martial", "Common", "Early catch → Brawlcicle", "freever"),
+    ("Brawlcicle", "Frost / Martial", "Apex / evolved", "Freever final / Apex fights", "freever"),
+    ("Leaftid", "Bug / Flora", "Common", "Common wild → Orchugami line", "leaftid"),
+    ("Orchardgami", "Bug / Flora", "Common", "Leaftid final form", "leaftid"),
+    ("Kindernal", "Fire / Air", "Common", "Line → Flitchili → Quinferno", None),
+    ("Quinferno", "Fire / Air", "Common", "Kindernal final — S-tier lists", None),
+    ("Decompear", "Flora / Toxic", "Rare", "Lush Longtrail → Pestipith", None),
+    ("Pestipith", "Flora / Toxic", "Rare", "Early S-tier evolution", None),
+    ("Globorite", "Electric / Earth", "Common", "→ Magnatlas · para stick", None),
+    ("Magnatlas", "Electric / Earth", "Common", "Globorite final", None),
+    ("Zapfee", "Bug / Electric", "Uncommon", "Status / Stingadin line", None),
+    ("Morfur", "Varies", "Rare", "Bloombright · 16 star forms", "morfur"),
+    ("Morblitz", "Fire", "Rare", "Morfur Ember Star — best overall", "morfur"),
+    ("Morthorn", "Flora", "Rare", "Morfur Foliage Star", "morfur"),
+    ("Morsplit", "Dark", "Rare", "Morfur Eclipse Star · bosses", "morfur"),
+    ("Petulip", "Flora", "Mythical", "Petal Egg / Fallen Petal event", "petulip"),
+    ("Liligard", "Flora / Metal", "Mythical", "Petulip line final", "petulip"),
+    ("Serrukey", "Metal / Martial", "Mythical", "High-end hunt", None),
+    ("Puppetear", "Soul", "Mythical", "Secret quest → Jestear", None),
+    ("Jestear", "Dark", "Mythical", "Puppetear secret path", None),
+    ("Swordvereign", "Earth / Metal", "Legendary", "Legendary hunt", None),
+    ("Excalibear", "Water / Metal", "Rare", "Cascub final form", "cascub"),
+    ("Scorvern", "Fire / Electric", "Rare", "Scoraptor final form", "scoraptor"),
+    ("Floruxie", "Flora / Psychic", "Rare", "Vinuki final form", "vinuki"),
+    ("Chordapillar", "Bug / Fairy", "Common", "Evolves ~Lv.9 → Symphonifly", None),
+    ("Symphonifly", "Bug / Fairy", "Common", "Chordapillar final", None),
+    ("Valograr", "TBD", "Trending", "Trends stub — confirm in Pedia", "valograr"),
 ]
 
 
@@ -118,8 +132,7 @@ def nav_html(active: str | None) -> tuple[str, str]:
     return (
         f'<nav class="nav-desktop" aria-label="Primary">{"".join(desk)}</nav>'
         f'<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>'
-        f'<div class="header-right" aria-hidden="true"></div>'
-    ), f'<nav id="mobile-nav" class="nav-mobile" data-nav-mobile aria-label="Mobile">{"".join(mob)}</nav>'
+    ), f'<nav id="mobile-nav" class="nav-mobile" data-nav-mobile aria-label="Mobile">{"".join(mob)}<a href="/search/">Search</a><a href="/discord/">Discord</a><a href="/release/">Release</a></nav>'
 
 
 def breadcrumbs(items: list[tuple[str, str]]) -> str:
@@ -182,6 +195,7 @@ def page(
 <meta name="twitter:description" content="{escape(description)}">
 <meta name="twitter:image" content="{SITE}/images/hero.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;550;650;700&display=swap" rel="stylesheet">
@@ -197,6 +211,9 @@ def page(
       <span class="brand-name">{escape(BRAND_SHORT)}</span>
     </a>
     {desk}
+    <div class="header-right">
+      <a class="btn search-btn" href="/search/">Search</a>
+    </div>
   </div>
   {mob}
 </header>
@@ -215,6 +232,9 @@ def page(
       <a href="/discord/">Discord</a>
       <a href="/release/">Release</a>
       <a href="/codes/">Codes</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/search/">Search</a>
+      <a href="/discord/">Discord</a>
       <a href="/community/">Community</a>
       <a href="/about/">About</a>
       <a href="/privacy-policy/">Privacy</a>
@@ -255,8 +275,8 @@ def home() -> str:
     <a class="card" href="/tier-list/"><h3>Tier list</h3><p>Early and late picks — Brawlcicle, Scorvern, Pestipith, and more.</p><p class="meta">eleons tier list</p></a>
     <a class="card" href="/type-chart/"><h3>Type chart</h3><p>All 17 types with a quick matchup matrix for Beta battles.</p><p class="meta">eleons type chart</p></a>
     <a class="card" href="/release/"><h3>Release &amp; 4 PM EST</h3><p>Early Access Dec 20, public Beta Dec 22 — times by zone.</p><p class="meta">release date · 4pm est</p></a>
-    <a class="card" href="/discord/"><h3>Discord</h3><p>Official invite, what channels matter, scam warnings.</p><p class="meta">eleons discord</p></a>
-    <a class="card" href="/eleons/freever/"><h3>Freever</h3><p>Why this early catch keeps trending and how it becomes Brawlcicle.</p><p class="meta">freever</p></a>
+    <a class="card" href="/codes/"><h3>Codes &amp; freebies</h3><p>No codes yet — Petal Coins, chests, and redeem steps ready.</p><p class="meta">eleons codes</p></a>
+    <a class="card" href="/faq/"><h3>FAQ</h3><p>Release, starters, shinies, trading, Discord — short answers.</p><p class="meta">faq</p></a>
   </div>
 </section>
 <section class="section">
@@ -359,46 +379,56 @@ def home() -> str:
 
 def eleons_hub() -> str:
     rows = []
-    for name, types, rarity, note in ELEONS_SEED:
-        link = f'<a href="/eleons/freever/">{escape(name)}</a>' if name == "Freever" else escape(name)
-        if name == "Valograr":
-            link = f'<a href="/eleons/valograr/">{escape(name)}</a>'
-        rows.append(
-            f"<tr><td>{link}</td><td>{escape(types)}</td><td>{escape(rarity)}</td><td>{escape(note)}</td></tr>"
+    for name, types, rarity, note, slug in ELEONS_SEED:
+        link = (
+            f'<a href="/eleons/{escape(slug)}/">{escape(name)}</a>'
+            if slug
+            else escape(name)
         )
-    # ensure Valograr row exists for Trends
-    rows.append(
-        '<tr><td><a href="/eleons/valograr/">Valograr</a></td><td>TBD</td><td>Trending</td><td>Stub — confirm in live Pedia</td></tr>'
-    )
+        hay = f"{name} {types} {rarity} {note}".lower()
+        rows.append(
+            f'<tr data-eleon-row data-filter="{escape(hay)}">'
+            f"<td>{link}</td><td>{escape(types)}</td>"
+            f"<td>{escape(rarity)}</td><td>{escape(note)}</td></tr>"
+        )
     body = f"""
 <section class="hero" style="min-height:240px">
   <img class="hero-media" src="/images/hero.jpg" width="1280" height="720" alt="" />
   <div class="hero-copy">
     <p class="updated" style="color:rgba(243,250,246,.75)">Updated {UPDATED}</p>
     <h1>All Eleons</h1>
-    <p class="lede">Searchable seed list for the Beta Pedia — starters, Freever, Mythicals, and other names people are hunting right now.</p>
+    <p class="lede">Filterable Beta Pedia seed — {len(ELEONS_SEED)} named entries with starters, Freever, Morfur forms, Mythicals, and Trends stubs.</p>
   </div>
 </section>
 {ad()}
 <section class="section">
-  <div class="quick"><strong>Tip:</strong> In-game Pedia shows ~139 slots. This table is a wiki seed, not a datamine dump. Cross-check types in battle.</div>
+  <div class="quick"><strong>Tip:</strong> In-game Pedia shows ~139 slots. This table is a wiki seed. Cross-check types in battle.</div>
+  <label class="filter-bar" for="eleon-filter">
+    <span>Filter list</span>
+    <input id="eleon-filter" type="search" placeholder="Try Freever, Mythical, Frost…" data-eleon-filter autocomplete="off" />
+  </label>
+  <p class="filter-meta" data-eleon-count></p>
   <div class="table-wrap"><table><thead><tr><th>Eleon</th><th>Types</th><th>Rarity</th><th>Notes</th></tr></thead><tbody>
   {''.join(rows)}
   </tbody></table></div>
 </section>
 <section class="section">
   <h2>Featured pages</h2>
-  <div class="grid grid-2">
+  <div class="grid grid-3">
     <a class="card" href="/eleons/freever/"><h3>Freever</h3><p>Early S-tier path into Brawlcicle.</p><p class="meta">Hot search</p></a>
-    <a class="card" href="/eleons/valograr/"><h3>Valograr</h3><p>Trends stub — filled as Beta confirms data.</p><p class="meta">Trending</p></a>
+    <a class="card" href="/eleons/leaftid/"><h3>Leaftid</h3><p>Everywhere common → Orchardgami.</p><p class="meta">Early catch</p></a>
+    <a class="card" href="/eleons/morfur/"><h3>Morfur</h3><p>Sixteen star forms from Bloombright.</p><p class="meta">Branch evo</p></a>
+    <a class="card" href="/eleons/petulip/"><h3>Petulip</h3><p>Fallen Petal / Petal Egg Mythical.</p><p class="meta">Event</p></a>
+    <a class="card" href="/eleons/scoraptor/"><h3>Scoraptor</h3><p>Best first-gym starter line.</p><p class="meta">Starter</p></a>
+    <a class="card" href="/eleons/valograr/"><h3>Valograr</h3><p>Trends stub — confirm in live Pedia.</p><p class="meta">Trending</p></a>
   </div>
 </section>
-{related([("/tier-list/", "Tier list"), ("/type-chart/", "Type chart"), ("/starters/", "Starters")])}
+{related([("/tier-list/", "Tier list"), ("/type-chart/", "Type chart"), ("/starters/", "Starters"), ("/search/", "Site search")])}
 """
     return page(
         path="/eleons/",
         title="All Eleons List: Pedia Names, Types & Evolutions",
-        description="List of Eleons in the Roblox Beta — starters, Freever, Mythicals, Legendaries, and trending names like Valograr.",
+        description="Searchable list of Eleons in the Roblox Beta — starters, Freever, Morfur, Mythicals, Legendaries, and trending names.",
         active_nav="/eleons/",
         body=body,
         crumbs=[("/", "Home"), ("/eleons/", "All Eleons")],
@@ -656,31 +686,181 @@ def discord_page() -> str:
 
 def codes_page() -> str:
     body = f"""
-<h1>Eleons Codes</h1>
-<p class="lede">Checked {UPDATED}. No working promo codes confirmed for Eleons Beta yet.</p>
+<section class="hero" style="min-height:240px">
+  <img class="hero-media" src="/images/shot-catch.jpg" width="1280" height="720" alt="" />
+  <div class="hero-copy">
+    <p class="updated" style="color:rgba(243,250,246,.75)">Checked {UPDATED}</p>
+    <h1>Eleons Codes</h1>
+    <p class="lede">No working promo codes confirmed yet. Use free quests, chests, and shop freebies while you wait — details below.</p>
+  </div>
+</section>
 {ad()}
 <section class="section">
+  <h2>Active codes</h2>
   <div class="panel">
-    <p style="margin:0"><span class="badge badge-off">None active</span> When Eleon Co. drops codes, they usually hit Discord announcements first. This page will list redeem steps and a copy button row.</p>
+    <p style="margin:0"><span class="badge badge-off">None active</span> Eleon Co. has not posted a redeemable code since public Beta (Dec 22, 2026). Lists that show “working codes” without Discord/X proof are usually wrong.</p>
   </div>
 </section>
 <section class="section">
-  <h2>Where codes will show up</h2>
+  <h2>Expired codes</h2>
+  <div class="panel"><p style="margin:0">Empty — nothing official has expired yet.</p></div>
+</section>
+<section class="section">
+  <h2>Free rewards that work without codes</h2>
+  <div class="table-wrap"><table><thead><tr><th>Reward</th><th>Where</th><th>How often</th></tr></thead><tbody>
+  <tr><td>Up to ~76 Petal Coins</td><td>Daily + weekly quests</td><td>Daily</td></tr>
+  <tr><td>Route chests</td><td>Most routes</td><td>~10 minutes</td></tr>
+  <tr><td>Mega Chest</td><td>Bloombright Ruins (waterfall area)</td><td>~20 minutes</td></tr>
+  <tr><td>Healing tree</td><td>Every route</td><td>~10 minutes</td></tr>
+  <tr><td>Shop freebies row</td><td>Special Shop home</td><td>Check in-game</td></tr>
+  <tr><td>Early Access mail</td><td>In-game mail (EA Keepers)</td><td>One-time gift</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:1rem">Deep dive: <a href="/guides/eleons-free-rewards/">free rewards &amp; Petal Coins guide</a>.</p>
+</section>
+<section class="section" id="redeem">
+  <h2>How to redeem (when codes exist)</h2>
   <ol>
-    <li><a href="/discord/">Official Discord</a> announcements / milestones.</li>
-    <li>Roblox event pages tied to launch parties.</li>
-    <li>This codes table (after we verify redeem in-client).</li>
+    <li>Launch the real Eleons experience by Eleon Co.</li>
+    <li>Open the Game Menu — look for a Codes tab (also check Settings / Special Shop; players disagree whether the box is live yet).</li>
+    <li>Paste exactly, including capitals → Redeem → check bag / mail.</li>
+  </ol>
+  <p>No real code asks for your Roblox password, cookies, or a download.</p>
+</section>
+<section class="section">
+  <h2>Where new codes will appear</h2>
+  <ol>
+    <li><a href="/discord/">Official Discord</a> announcements</li>
+    <li><a href="https://x.com/EleonsOnline" rel="noopener noreferrer" target="_blank">@EleonsOnline</a></li>
+    <li>This page (after we verify redeem in-client)</li>
   </ol>
 </section>
-{related([("/discord/", "Discord"), ("/updates/", "Updates")])}
+<section class="section faq">
+  <h2>Codes FAQ</h2>
+  <details open>
+    <summary>Are there any Eleons codes right now?</summary>
+    <p>No — checked {UPDATED}. Use quests and chests instead.</p>
+  </details>
+  <details>
+    <summary>Can codes give Robux?</summary>
+    <p>Unknown. Never enter account details on a third-party “claim” site.</p>
+  </details>
+</section>
+{related([("/guides/eleons-free-rewards/", "Free rewards"), ("/discord/", "Discord"), ("/faq/", "FAQ"), ("/updates/", "Updates")])}
 """
     return page(
         path="/codes/",
-        title="Eleons Codes: Active List (Beta)",
-        description="Eleons Roblox codes list — none confirmed yet for Beta; check Discord announcements.",
-        active_nav=None,
+        title="Eleons Codes (December 2026): Active List + Free Rewards",
+        description="Eleons Roblox codes — none active yet. Free Petal Coins, chests, healing trees, and how to redeem when codes drop.",
+        active_nav="/codes/",
         body=body,
         crumbs=[("/", "Home"), ("/codes/", "Codes")],
+    )
+
+
+def faq_page() -> str:
+    body = f"""
+<section class="hero" style="min-height:220px">
+  <img class="hero-media" src="/images/hero.jpg" width="1280" height="720" alt="" />
+  <div class="hero-copy">
+    <h1>Eleons FAQ</h1>
+    <p class="lede">Short answers to the questions Keepers ask on Google, Discord, and <a href="https://www.reddit.com/r/Eleons/" rel="noopener noreferrer" target="_blank" style="color:#7cdbb0">r/Eleons</a>.</p>
+  </div>
+</section>
+{ad()}
+<section class="section faq">
+  <details open>
+    <summary>Is Eleons out yet?</summary>
+    <p>Yes. Public Beta since Dec 22, 2026 at 4:00 PM EST. <a href="/release/">Release times</a></p>
+  </details>
+  <details>
+    <summary>Is Eleons the same as Eleon Adventures?</summary>
+    <p>Yes — same project and studio after the 2026 rebuild. The short name is Eleons.</p>
+  </details>
+  <details>
+    <summary>Which starter should I pick?</summary>
+    <p>Scoraptor for the easiest first gym. Cascub is hardest into Marin. <a href="/starters/">Starter guide</a></p>
+  </details>
+  <details>
+    <summary>What are the best early Eleons?</summary>
+    <p>Freever → Brawlcicle and Leaftid’s line. <a href="/tier-list/">Tier list</a></p>
+  </details>
+  <details>
+    <summary>Why won’t anything catch?</summary>
+    <p>Lower HP, add Sleep or Para, then step up Plates. <a href="/guides/eleons-catching-guide/">Catching guide</a></p>
+  </details>
+  <details>
+    <summary>What are shiny odds?</summary>
+    <p>About 1 in 5,500 in normal grass; much better in Route Survival with charms. <a href="/guides/eleons-shiny-guide/">Shiny guide</a></p>
+  </details>
+  <details>
+    <summary>Are there codes?</summary>
+    <p>Not yet. Grab quest Petal Coins and chests instead. <a href="/codes/">Codes &amp; free rewards</a></p>
+  </details>
+  <details>
+    <summary>Where is the official Discord / Reddit?</summary>
+    <p><a href="{DISCORD}" rel="noopener noreferrer" target="_blank">discord.gg/eleons</a> · <a href="https://www.reddit.com/r/Eleons/" rel="noopener noreferrer" target="_blank">r/Eleons</a> · <a href="/community/">full list</a></p>
+  </details>
+  <details>
+    <summary>Can I trade?</summary>
+    <p>Trading was off in Early Access and launch notes did not clearly enable it. Ignore middleman DMs.</p>
+  </details>
+  <details>
+    <summary>Is this the official wiki?</summary>
+    <p>No. {escape(BRAND)} on eleons-wiki.online is an unofficial fan site. <a href="/about/">About</a></p>
+  </details>
+</section>
+{related([("/guides/eleons-beginner-guide/", "Beginner guide"), ("/codes/", "Codes"), ("/search/", "Search the wiki")])}
+"""
+    ld = (
+        '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
+        '{"@type":"Question","name":"Is Eleons out yet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Public Beta since December 22, 2026 at 4:00 PM EST."}},'
+        '{"@type":"Question","name":"Are there Eleons codes?","acceptedAnswer":{"@type":"Answer","text":"No confirmed codes as of the last check. Use daily quests and chests for free rewards."}},'
+        '{"@type":"Question","name":"Which starter is best in Eleons?","acceptedAnswer":{"@type":"Answer","text":"Scoraptor is the easiest pick for the first Flora gym in Vinetune Town."}}'
+        "]}"
+    )
+    return page(
+        path="/faq/",
+        title="Eleons FAQ: Release, Codes, Starters, Shinies",
+        description="Eleons FAQ — is it out, best starter, codes, shiny odds, Discord, trading, and unofficial wiki note.",
+        active_nav="/faq/",
+        body=body,
+        crumbs=[("/", "Home"), ("/faq/", "FAQ")],
+        json_ld=ld,
+    )
+
+
+def search_page() -> str:
+    body = f"""
+<h1>Search Eleons Wiki</h1>
+<p class="lede">Filter every guide and Eleon page on this site. Works offline in your browser after the index loads.</p>
+{ad()}
+<section class="section">
+  <label class="filter-bar" for="site-search">
+    <span>Search</span>
+    <input id="site-search" type="search" placeholder="tier list, Freever, shiny, Marin…" data-site-search autocomplete="off" />
+  </label>
+  <p class="filter-meta" data-search-status>Loading index…</p>
+  <div class="search-results" data-search-results></div>
+</section>
+<section class="section">
+  <h2>Popular jumps</h2>
+  <div class="grid grid-3">
+    <a class="card" href="/tier-list/"><h3>Tier list</h3><p class="meta">Meta</p></a>
+    <a class="card" href="/type-chart/"><h3>Type chart</h3><p class="meta">Matchups</p></a>
+    <a class="card" href="/codes/"><h3>Codes</h3><p class="meta">Rewards</p></a>
+    <a class="card" href="/guides/eleons-beginner-guide/"><h3>Beginner</h3><p class="meta">Start</p></a>
+    <a class="card" href="/eleons/"><h3>All Eleons</h3><p class="meta">Pedia</p></a>
+    <a class="card" href="/faq/"><h3>FAQ</h3><p class="meta">Answers</p></a>
+  </div>
+</section>
+"""
+    return page(
+        path="/search/",
+        title="Search Eleons Wiki",
+        description="Search Eleons Wiki pages — guides, tier list, type chart, codes, and Eleon entries.",
+        active_nav=None,
+        body=body,
+        crumbs=[("/", "Home"), ("/search/", "Search")],
     )
 
 
@@ -777,10 +957,13 @@ def guides_hub() -> str:
             ("/guides/eleons-battles-guide/", "Battles & EXP", "Trainer forfeit farm, Speed, Apex."),
             ("/guides/eleons-shiny-guide/", "Shiny hunting", "1/5500, charms, Route Survival."),
             ("/guides/eleons-morfur-guide/", "Morfur forms", "Lv.38 stars and best first evo."),
+            ("/guides/eleons-free-rewards/", "Free rewards", "Petal Coins, chests, shop freebies."),
             ("/guides/eleons-early-access/", "Early Access", "EA vs public Beta timeline."),
             ("/starters/", "Starters", "Scoraptor, Cascub, Vinuki."),
             ("/tier-list/", "Tier list", "Best Eleons right now."),
             ("/type-chart/", "Type chart", "17-type matchups."),
+            ("/codes/", "Codes", "None yet + free reward table."),
+            ("/faq/", "FAQ", "Short answers to common questions."),
             ("/community/", "Reddit & links", "r/Eleons and official channels."),
         ]
     )
@@ -1024,6 +1207,52 @@ def sitemap(urls: list[str]) -> None:
     )
 
 
+def build_search_index(urls: list[str], arts: dict) -> list[dict]:
+    items: list[dict] = [
+        {"title": "Eleons Wiki Home", "url": "/", "blurb": "All Eleons, tier list, type chart, codes, FAQ"},
+        {"title": "All Eleons", "url": "/eleons/", "blurb": "Filterable Pedia seed list"},
+        {"title": "Tier List", "url": "/tier-list/", "blurb": "Best Eleons ranked for Beta"},
+        {"title": "Type Chart", "url": "/type-chart/", "blurb": "17 types and matchups"},
+        {"title": "Starters", "url": "/starters/", "blurb": "Scoraptor Cascub Vinuki"},
+        {"title": "Codes", "url": "/codes/", "blurb": "Promo codes and free Petal Coins"},
+        {"title": "FAQ", "url": "/faq/", "blurb": "Release codes starters shiny Discord"},
+        {"title": "Discord", "url": "/discord/", "blurb": "Official discord.gg/eleons"},
+        {"title": "Release Date", "url": "/release/", "blurb": "4 PM EST Beta launch times"},
+        {"title": "Community", "url": "/community/", "blurb": "Reddit r/Eleons and official links"},
+        {"title": "Updates", "url": "/updates/", "blurb": "Beta timeline"},
+        {"title": "Guides hub", "url": "/guides/", "blurb": "Beginner catching shiny gym Morfur"},
+        {"title": "Search", "url": "/search/", "blurb": "Search this wiki"},
+        {"title": "About", "url": "/about/", "blurb": "Unofficial fan wiki"},
+    ]
+    for path, meta in arts.items():
+        items.append(
+            {
+                "title": meta["h1"],
+                "url": path,
+                "blurb": meta["description"][:140],
+            }
+        )
+    for name, types, rarity, note, slug in ELEONS_SEED:
+        if not slug:
+            continue
+        items.append(
+            {
+                "title": name,
+                "url": f"/eleons/{slug}/",
+                "blurb": f"{types} · {rarity} · {note}",
+            }
+        )
+    # de-dupe by url keeping first
+    seen = set()
+    out = []
+    for it in items:
+        if it["url"] in seen:
+            continue
+        seen.add(it["url"])
+        out.append(it)
+    return out
+
+
 def main() -> None:
     arts = load_articles()
     urls: list[str] = ["/"]
@@ -1037,6 +1266,8 @@ def main() -> None:
         ("/release/", release_page),
         ("/discord/", discord_page),
         ("/codes/", codes_page),
+        ("/faq/", faq_page),
+        ("/search/", search_page),
         ("/community/", community_page),
         ("/updates/", updates_page),
         ("/guides/", guides_hub),
@@ -1064,6 +1295,13 @@ def main() -> None:
             ),
         )
         urls.append(path)
+
+    index = build_search_index(urls, arts)
+    (ROOT / "search-index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print("wrote search-index.json", len(index), "entries")
 
     (ROOT / "robots.txt").write_text(
         f"User-Agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
