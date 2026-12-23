@@ -256,9 +256,9 @@ def home() -> str:
 <section class="hero">
   <img class="hero-media" src="/images/hero.jpg" width="1280" height="720" alt="Sunlit meadow adventure scene for Eleons Wiki" fetchpriority="high" />
   <div class="hero-copy">
-    <div class="eyebrow">Roblox · Creature collector · Unofficial wiki</div>
-    <h1>Eleons Wiki</h1>
-    <p class="lede">All Eleons, tier list, type chart, starters, Discord, and the Dec 22 Beta launch at <strong>4:00 PM EST</strong> — built for the searches people are actually typing.</p>
+    <div class="eyebrow">Unofficial fan wiki · Roblox</div>
+    <h1>Eleons Roblox Wiki: All Eleons, Tier List &amp; Type Chart</h1>
+    <p class="lede">Eleons (formerly Eleon Adventures) is out now. Find types, evolutions, spawns, shiny odds and the first gym — plus codes, Discord, and the Dec 22 Beta launch at <strong>4:00 PM EST</strong>.</p>
     <div class="stats">
       <span class="chip">Beta live</span>
       <span class="chip">139 Pedia slots</span>
@@ -369,8 +369,8 @@ def home() -> str:
     )
     return page(
         path="/",
-        title="Eleons Wiki: All Eleons, Tier List & Type Chart (Roblox)",
-        description="Unofficial Eleons Roblox wiki — all Eleons, tier list, type chart, starters, Discord, Freever, and Dec 22 Beta release at 4 PM EST.",
+        title="Eleons Roblox Wiki: All Eleons, Tier List & Type Chart",
+        description="Eleons (formerly Eleon Adventures) is out now. Find types, evolutions, spawns, shiny odds and the first gym, updated on launch day.",
         active_nav=None,
         body=body,
         json_ld=ld,
