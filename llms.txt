@@ -1,0 +1,32 @@
+# Eleons Wiki
+
+> Unofficial Roblox fan wiki for Eleons (formerly Eleon Adventures): all Eleons, tier list, type chart, codes, starters, and Beta guides.
+
+Eleons is a turn-based creature collector by Eleon Co. on Roblox. This site is not affiliated with Eleon Co. or Roblox.
+
+## Core pages
+- [Home](https://eleons-wiki.online/): Eleons Roblox Wiki — All Eleons, tier list and type chart
+- [All Eleons](https://eleons-wiki.online/eleons/): Filterable Pedia seed list
+- [Tier list](https://eleons-wiki.online/tier-list/): Best Eleons for Beta progression
+- [Type chart](https://eleons-wiki.online/type-chart/): All 17 types and matchups
+- [Starters](https://eleons-wiki.online/starters/): Scoraptor, Cascub, Vinuki
+- [Codes](https://eleons-wiki.online/codes/): Promo codes status and free Petal Coin rewards
+- [FAQ](https://eleons-wiki.online/faq/): Short answers on release, shinies, Discord, trading
+
+## Guides
+- [Beginner guide](https://eleons-wiki.online/guides/eleons-beginner-guide/): First hours and route order
+- [First gym](https://eleons-wiki.online/guides/eleons-first-gym/): Dream Keeper Marin
+- [Catching](https://eleons-wiki.online/guides/eleons-catching-guide/): Plates, Hold Back, status odds
+- [Shiny](https://eleons-wiki.online/guides/eleons-shiny-guide/): Odds, charms, Route Survival
+- [Morfur](https://eleons-wiki.online/guides/eleons-morfur-guide/): Evolution stars and best forms
+- [Free rewards](https://eleons-wiki.online/guides/eleons-free-rewards/): Quests and chests without codes
+
+## Community
+- [Discord](https://eleons-wiki.online/discord/): Official discord.gg/eleons
+- [Community links](https://eleons-wiki.online/community/): Reddit r/Eleons and official socials
+- [Release date](https://eleons-wiki.online/release/): Beta launch at 4:00 PM EST
+
+## Optional
+- [Sitemap](https://eleons-wiki.online/sitemap.xml)
+- [About](https://eleons-wiki.online/about/)
+- [Privacy](https://eleons-wiki.online/privacy-policy/)
