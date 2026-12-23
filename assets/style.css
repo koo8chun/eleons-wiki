@@ -618,6 +618,33 @@ tr:last-child td { border-bottom: 0; }
 
 .hub-list .card { min-height: 100%; }
 
+.shot-strip {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  margin: 1.25rem 0 0;
+}
+@media (min-width: 700px) {
+  .shot-strip { grid-template-columns: 1fr 1fr 1fr; }
+}
+.shot-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-elev);
+  margin: 0;
+}
+.shot-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.shot-frame figcaption {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
 .starter-grid {
   display: grid;
   gap: 0.9rem;

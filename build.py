@@ -193,7 +193,7 @@ def page(
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="{escape(BRAND)}">
-      <img class="brand-mark" src="/favicon.svg" width="36" height="36" alt="" />
+      <img class="brand-mark" src="/images/icon.jpg" width="36" height="36" alt="" />
       <span class="brand-name">{escape(BRAND_SHORT)}</span>
     </a>
     {desk}
@@ -215,6 +215,7 @@ def page(
       <a href="/discord/">Discord</a>
       <a href="/release/">Release</a>
       <a href="/codes/">Codes</a>
+      <a href="/community/">Community</a>
       <a href="/about/">About</a>
       <a href="/privacy-policy/">Privacy</a>
       <a href="/terms-of-service/">Terms</a>
@@ -289,7 +290,27 @@ def home() -> str:
     <div class="panel"><h3>Status</h3><p>Public Beta since Dec 22, 2026</p></div>
   </div>
 </section>
+<section class="section">
+  <h2>In-game vibe</h2>
+  <div class="shot-strip">
+    <figure class="shot-frame"><img src="/images/shot-explore.jpg" width="1280" height="720" alt="Lush exploration trail" loading="lazy" /><figcaption>Explore Everdant Wilds</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-catch.jpg" width="1280" height="720" alt="Catching with a Plate" loading="lazy" /><figcaption>Catch with Plates</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-battle.jpg" width="1280" height="720" alt="Turn-based battle" loading="lazy" /><figcaption>Turn-based battles</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/hero.jpg" width="1280" height="720" alt="Meadow adventure scene" loading="lazy" /><figcaption>Keepers on the trail</figcaption></figure>
+  </div>
+</section>
 {ad("rect")}
+<section class="section">
+  <h2>Popular guides right now</h2>
+  <div class="grid grid-2 hub-list">
+    <a class="card" href="/guides/eleons-beginner-guide/"><h3>Beginner guide</h3><p>Settings, grass tells, tiny team, route order to Marin.</p><p class="meta">Start here</p></a>
+    <a class="card" href="/guides/eleons-first-gym/"><h3>First gym</h3><p>Flower maze, heals, Flora matchups for Dream Keeper Marin.</p><p class="meta">Vinetune</p></a>
+    <a class="card" href="/guides/eleons-catching-guide/"><h3>Catching &amp; Plates</h3><p>Hold Back, sleep odds, Hexa → Ultimate ladder.</p><p class="meta">Plates</p></a>
+    <a class="card" href="/guides/eleons-shiny-guide/"><h3>Shiny hunting</h3><p>1/5500 base, charms, Survival cards, cold-hands catch drill.</p><p class="meta">Shiny</p></a>
+    <a class="card" href="/guides/eleons-morfur-guide/"><h3>Morfur forms</h3><p>Level 38 stars — Morblitz, Morthorn, Morsplit and more.</p><p class="meta">Evo</p></a>
+    <a class="card" href="/guides/eleons-battles-guide/"><h3>Battles &amp; EXP</h3><p>Trainer forfeit farm, Speed, Apex scraps.</p><p class="meta">Grind</p></a>
+  </div>
+</section>
 <section class="section faq">
   <h2>FAQ</h2>
   <details open>
@@ -297,12 +318,16 @@ def home() -> str:
     <p>Yes — public Beta since Tuesday, Dec 22, 2026 at 4:00 PM EST. <a href="/release/">Release times</a></p>
   </details>
   <details>
-    <summary>Where is the official Discord?</summary>
-    <p><a href="{DISCORD}" rel="noopener noreferrer" target="_blank">discord.gg/eleons</a> — details on our <a href="/discord/">Discord page</a>.</p>
+    <summary>Where is the official Discord / Reddit?</summary>
+    <p>Discord: <a href="{DISCORD}" rel="noopener noreferrer" target="_blank">discord.gg/eleons</a>. Fan subreddit: <a href="https://www.reddit.com/r/Eleons/" rel="noopener noreferrer" target="_blank">r/Eleons</a>. Full list on <a href="/community/">community</a>.</p>
   </details>
   <details>
     <summary>What are the best Eleons early?</summary>
     <p>Freever → Brawlcicle and Leaftid’s line show up constantly. Full ranking on the <a href="/tier-list/">tier list</a>.</p>
+  </details>
+  <details>
+    <summary>Why do people say catch rates feel bad?</summary>
+    <p>Beta catch odds are tight until you add Sleep/Para and step up Plates. Read the <a href="/guides/eleons-catching-guide/">catching guide</a>.</p>
   </details>
   <details>
     <summary>Is this the same as Eleon Adventures?</summary>
@@ -526,11 +551,17 @@ def starters_page() -> str:
   </div>
 </section>
 <section class="section">
+  <h2>Community consensus (Beta week one)</h2>
+  <p>Destructoid and Beebom-style starter write-ups, plus Discord chatter, land in the same place: <strong>Scoraptor</strong> wins the early type chart into Vinetune. Cascub’s Panic is swingy. Vinuki sustains with lifesteal tools later but eats Bug / Flora pressure early.</p>
+  <p>You are not locked out of the other two forever — late bosses / drops can surface the missing starters — so optimizing the first gym is the real decision.</p>
+</section>
+<section class="section">
   <h2>After you pick</h2>
   <ol>
-    <li>Catch <a href="/eleons/freever/">Freever</a> ASAP.</li>
+    <li>Catch <a href="/eleons/freever/">Freever</a> ASAP and keep XP on starter + ice.</li>
     <li>Grab a Leaftid on the early routes.</li>
-    <li>Open the <a href="/type-chart/">type chart</a> before Marin.</li>
+    <li>If you skipped Scoraptor, hunt a wild Fire (Kindernal line) before Marin.</li>
+    <li>Open the <a href="/type-chart/">type chart</a> and pack heals for the <a href="/guides/eleons-first-gym/">first gym</a>.</li>
   </ol>
 </section>
 {related([("/guides/eleons-beginner-guide/", "Beginner guide"), ("/tier-list/", "Tier list"), ("/type-chart/", "Type chart")])}
@@ -538,7 +569,7 @@ def starters_page() -> str:
     return page(
         path="/starters/",
         title="Eleons Starters Guide: Scoraptor, Cascub, Vinuki",
-        description="Which Eleons starter to choose — Scoraptor, Cascub, or Vinuki — with evolutions and first-gym advice.",
+        description="Which Eleons starter to choose — Scoraptor, Cascub, or Vinuki — with evolutions, community consensus, and first-gym advice.",
         active_nav="/starters/",
         body=body,
         crumbs=[("/", "Home"), ("/starters/", "Starters")],
@@ -655,23 +686,49 @@ def codes_page() -> str:
 
 def community_page() -> str:
     body = f"""
-<h1>Community &amp; official links</h1>
-<p class="lede">Canonical places only. If a link is not on this list, treat it as unverified.</p>
-{ad()}
-<section class="section">
-  <div class="grid grid-2">
-    <div class="panel"><h3>Roblox</h3><p><a href="{ROBLOX_GAME}" rel="noopener noreferrer" target="_blank">Play Eleons</a></p></div>
-    <div class="panel"><h3>Discord</h3><p><a href="{DISCORD}" rel="noopener noreferrer" target="_blank">discord.gg/eleons</a></p></div>
-    <div class="panel"><h3>X</h3><p><a href="https://x.com/EleonsOnline" rel="noopener noreferrer" target="_blank">@EleonsOnline</a></p></div>
-    <div class="panel"><h3>YouTube</h3><p><a href="https://www.youtube.com/watch?v=W-y4gMAmagc" rel="noopener noreferrer" target="_blank">Official trailer</a></p></div>
+<section class="hero" style="min-height:220px">
+  <img class="hero-media" src="/images/shot-explore.jpg" width="1280" height="720" alt="" />
+  <div class="hero-copy">
+    <h1>Community &amp; official links</h1>
+    <p class="lede">Where Keepers actually talk — Discord for patches, Reddit for raw takes, Roblox for the real client.</p>
   </div>
 </section>
-{related([("/discord/", "Discord guide"), ("/codes/", "Codes")])}
+{ad()}
+<section class="section">
+  <h2>Official</h2>
+  <div class="grid grid-2">
+    <div class="panel"><h3>Roblox</h3><p><a href="{ROBLOX_GAME}" rel="noopener noreferrer" target="_blank">Play Eleons</a> — only join experiences linked from here or Discord.</p></div>
+    <div class="panel"><h3>Discord</h3><p><a href="{DISCORD}" rel="noopener noreferrer" target="_blank">discord.gg/eleons</a> — <code>#update-log</code> and announcements.</p></div>
+    <div class="panel"><h3>X</h3><p><a href="https://x.com/EleonsOnline" rel="noopener noreferrer" target="_blank">@EleonsOnline</a></p></div>
+    <div class="panel"><h3>YouTube</h3><p><a href="https://www.youtube.com/watch?v=W-y4gMAmagc" rel="noopener noreferrer" target="_blank">Official trailer</a> (Dec 16, 2026).</p></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Reddit</h2>
+  <p>Main fan subreddit: <a href="https://www.reddit.com/r/Eleons/" rel="noopener noreferrer" target="_blank">r/Eleons</a>. Older reveal posts also live under <a href="https://www.reddit.com/r/EleonAdventures/" rel="noopener noreferrer" target="_blank">r/EleonAdventures</a>.</p>
+  <p>Launch-week themes we tracked while writing guides:</p>
+  <ul>
+    <li>Catch odds feel harsh until you add Sleep/Para and better Plates — see our <a href="/guides/eleons-catching-guide/">catching guide</a>.</li>
+    <li>Shiny hunting in plain grass is slow; players ask about charms / Survival — <a href="/guides/eleons-shiny-guide/">shiny guide</a>.</li>
+    <li>Early fights (Terry / gym path) feel unfair if you spread XP — keep a 1–2 Eleon core (<a href="/guides/eleons-beginner-guide/">beginner</a>).</li>
+    <li>Pre-launch scam warnings: fake “Eleons” experiences selling skip-queue passes. Stick to the official Roblox link.</li>
+  </ul>
+  <p>Useful threads to skim (external):
+  <a href="https://www.reddit.com/r/Eleons/comments/1yqve3j/my_2_cents_on_the_game_so_far/" rel="noopener noreferrer" target="_blank">My 2 cents on the game so far</a> ·
+  <a href="https://www.reddit.com/r/Eleons/comments/1yrp4if/is_it_me_or_is_it_too_difficult_to_shiny_hunt/" rel="noopener noreferrer" target="_blank">Shiny hunt difficulty</a> ·
+  <a href="https://www.reddit.com/r/Eleons/comments/1yreerz/grass_encounters/" rel="noopener noreferrer" target="_blank">Grass encounters</a> ·
+  <a href="https://www.reddit.com/r/Eleons/comments/1rhocvn/warning_scam_games/" rel="noopener noreferrer" target="_blank">Scam games warning (archive)</a>.</p>
+</section>
+<section class="section">
+  <h2>Other write-ups we cross-checked</h2>
+  <p>Week-one tips also appear on Destructoid’s beginner article, Beebom’s starter take, and tool sites like BloxInformer / Keepers’ Hideout type chart. Our pages rewrite those ideas in original copy and keep a fan-wiki structure for <strong>eleons-wiki.online</strong>.</p>
+</section>
+{related([("/discord/", "Discord guide"), ("/guides/eleons-beginner-guide/", "Beginner guide"), ("/codes/", "Codes")])}
 """
     return page(
         path="/community/",
-        title="Eleons Community: Roblox, Discord & Socials",
-        description="Official Eleons links — Roblox game, Discord, X, and YouTube trailer.",
+        title="Eleons Community: Reddit, Discord, Roblox Links",
+        description="Eleons community hub — r/Eleons, official Discord, Roblox game link, socials, and launch-week discussion themes.",
         active_nav=None,
         body=body,
         crumbs=[("/", "Home"), ("/community/", "Community")],
@@ -714,12 +771,17 @@ def guides_hub() -> str:
     cards = "".join(
         f'<a class="card" href="{href}"><h3>{escape(t)}</h3><p>{escape(d)}</p><p class="meta">Guide</p></a>'
         for href, t, d in [
-            ("/guides/eleons-beginner-guide/", "Beginner guide", "First hours, gym, early catches."),
-            ("/guides/eleons-catching-guide/", "Catching & Plates", "How throws and odds work."),
+            ("/guides/eleons-beginner-guide/", "Beginner guide", "Settings, grass, tiny team, route to Marin."),
+            ("/guides/eleons-first-gym/", "First gym", "Flower maze and Dream Keeper Marin."),
+            ("/guides/eleons-catching-guide/", "Catching & Plates", "Hold Back, status odds, plate ladder."),
+            ("/guides/eleons-battles-guide/", "Battles & EXP", "Trainer forfeit farm, Speed, Apex."),
+            ("/guides/eleons-shiny-guide/", "Shiny hunting", "1/5500, charms, Route Survival."),
+            ("/guides/eleons-morfur-guide/", "Morfur forms", "Lv.38 stars and best first evo."),
             ("/guides/eleons-early-access/", "Early Access", "EA vs public Beta timeline."),
             ("/starters/", "Starters", "Scoraptor, Cascub, Vinuki."),
             ("/tier-list/", "Tier list", "Best Eleons right now."),
             ("/type-chart/", "Type chart", "17-type matchups."),
+            ("/community/", "Reddit & links", "r/Eleons and official channels."),
         ]
     )
     body = f"""
@@ -791,15 +853,46 @@ def legal(kind: str) -> str:
     if kind == "privacy":
         body = f"""
 <h1>Privacy Policy</h1>
-<p>Last updated {UPDATED}</p>
-<p>{escape(BRAND)} is a static informational site. We do not require accounts and do not run a member database.</p>
-<p>If advertising partners (for example Google AdSense) are enabled later, those partners may use cookies under their own policies.</p>
-<p>CDN or host logs may keep basic request metadata for security. We do not knowingly collect personal information from children.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<p>This Privacy Policy explains how <strong>{escape(BRAND)}</strong> (<code>eleons-wiki.online</code>) handles information when you visit the site.</p>
+<section class="section">
+  <h2>Who we are</h2>
+  <p>{escape(BRAND)} is an unofficial, static fan website about the Roblox experience Eleons. We are not Eleon Co., Roblox Corporation, or any advertising network by default.</p>
+</section>
+<section class="section">
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>No accounts.</strong> We do not ask you to register, and we do not operate a member database.</li>
+    <li><strong>Host / CDN logs.</strong> Like most sites, the hosting provider (for example Vercel) may automatically log IP address, user agent, referrer, timestamps, and requested URLs for security, debugging, and abuse prevention. Retention follows the host’s defaults.</li>
+    <li><strong>No intentional personal profiles.</strong> We do not sell mailing lists or build marketing dossiers from wiki visits.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>Cookies and advertising</h2>
+  <p>The core wiki pages do not require cookies to read guides. If we later enable third-party ads (for example Google AdSense) or analytics, those partners may set cookies or similar technologies to measure traffic and show ads under <em>their</em> policies. When that happens we will update this page with partner names and opt-out links.</p>
+  <p>You can usually control cookies in your browser settings, and you can use industry tools such as the Network Advertising Initiative opt-out pages where available.</p>
+</section>
+<section class="section">
+  <h2>External links</h2>
+  <p>We link to Roblox, Discord, Reddit, YouTube, X, and other fan or news sites. Their privacy practices are their own. Leaving {escape(BRAND)} means their policies apply.</p>
+</section>
+<section class="section">
+  <h2>Children</h2>
+  <p>Eleons is a Roblox experience. This wiki is informational. We do not knowingly collect personal information from children. If you believe a child submitted personal data to us through a future contact form, contact the site operator so we can delete it.</p>
+</section>
+<section class="section">
+  <h2>Changes</h2>
+  <p>We may update this policy by posting a new version here with a revised “Last updated” date.</p>
+</section>
+<section class="section">
+  <h2>Contact</h2>
+  <p>For privacy questions, use the email listed on the domain WHOIS / hosting account for <code>eleons-wiki.online</code>, or open an issue on the public GitHub repository that hosts this site.</p>
+</section>
 """
         return page(
             path="/privacy-policy/",
-            title="Privacy Policy",
-            description="Privacy Policy for Eleons Wiki.",
+            title="Privacy Policy — Eleons Wiki",
+            description="Privacy Policy for Eleons Wiki (eleons-wiki.online): logs, cookies, ads, children, and external links.",
             active_nav=None,
             body=body,
             crumbs=[("/", "Home"), ("/privacy-policy/", "Privacy Policy")],
@@ -807,14 +900,29 @@ def legal(kind: str) -> str:
     if kind == "terms":
         body = f"""
 <h1>Terms of Service</h1>
-<p>Last updated {UPDATED}</p>
-<p>By using {escape(BRAND)}, you agree to these terms. This is an unofficial fan site about Eleons on Roblox. It is not affiliated with Eleon Co. or Roblox Corporation.</p>
-<p>Guides are provided as-is. Beta systems change. Always confirm in-game.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<p>By browsing {escape(BRAND)}, you agree to these terms.</p>
+<section class="section">
+  <h2>Unofficial fan site</h2>
+  <p>This site is an independent fan resource about Eleons on Roblox. It is <strong>not affiliated with, endorsed by, or sponsored by</strong> Eleon Co., Roblox Corporation, or their partners.</p>
+</section>
+<section class="section">
+  <h2>No warranty</h2>
+  <p>Guides, tier lists, type charts, codes, and odds are provided <strong>as-is</strong>. Eleons is in Beta; numbers and systems change. Always verify in the live game and official Discord. We are not liable for lost progress, spent Robux, or decisions you make from wiki pages.</p>
+</section>
+<section class="section">
+  <h2>Acceptable use</h2>
+  <p>Do not use this site to promote phishing, account theft, fake game links, paid “middleman” trades for disabled features, or other illegal activity. We may remove or refuse content that harms players.</p>
+</section>
+<section class="section">
+  <h2>Changes</h2>
+  <p>We may update these terms by posting a new version on this page.</p>
+</section>
 """
         return page(
             path="/terms-of-service/",
-            title="Terms of Service",
-            description="Terms of Service for Eleons Wiki.",
+            title="Terms of Service — Eleons Wiki",
+            description="Terms of Service for Eleons Wiki — unofficial fan site disclaimer and acceptable use.",
             active_nav=None,
             body=body,
             crumbs=[("/", "Home"), ("/terms-of-service/", "Terms of Service")],
@@ -822,28 +930,68 @@ def legal(kind: str) -> str:
     if kind == "copyright":
         body = f"""
 <h1>Copyright</h1>
-<p>Last updated {UPDATED}</p>
-<p><strong>Roblox</strong> and related marks belong to Roblox Corporation. <strong>Eleons</strong>, Eleon Adventures, and related characters, names, and art belong to Eleon Co. and their rights holders. This site is not affiliated with them.</p>
-<p>Original text on {escape(BRAND)} is written for this fan resource. Hero artwork on this site is original illustrative art, not official Eleon Co. key art.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<section class="section">
+  <h2>Third-party rights</h2>
+  <p><strong>Roblox</strong> and related marks belong to Roblox Corporation. <strong>Eleons</strong>, Eleon Adventures, Eleon names, logos, and official art belong to <strong>Eleon Co.</strong> and their rights holders. This site is not affiliated with them.</p>
+</section>
+<section class="section">
+  <h2>Our material</h2>
+  <p>Original guide text, layout, and illustrative images created for {escape(BRAND)} are produced for this fan resource. Community discussion summaries paraphrase publicly available posts; linked Reddit / news URLs remain owned by their publishers.</p>
+</section>
+<section class="section">
+  <h2>Takedown</h2>
+  <p>If you believe something here infringes your copyright, email the site operator with the URL, a description of the work, and proof of ownership. We will review and remove or replace material where appropriate.</p>
+</section>
 """
         return page(
             path="/copyright/",
-            title="Copyright",
-            description="Copyright notice for Eleons Wiki.",
+            title="Copyright — Eleons Wiki",
+            description="Copyright and trademark notice for Eleons Wiki, including Roblox and Eleon Co. disclaimers.",
             active_nav=None,
             body=body,
             crumbs=[("/", "Home"), ("/copyright/", "Copyright")],
         )
     body = f"""
-<h1>About</h1>
-<p>{escape(BRAND)} is an unofficial fan wiki for the Roblox game Eleons — structured around the Google Trends queries people actually search: all Eleons, tier list, type chart, Discord, Freever, release / 4 PM EST.</p>
-<p>Domain: <strong>eleons-wiki.online</strong>. Not connected to Eleon Co. or Roblox.</p>
-<p><a href="/privacy-policy/">Privacy</a> · <a href="/terms-of-service/">Terms</a> · <a href="/copyright/">Copyright</a></p>
+<section class="hero" style="min-height:220px">
+  <img class="hero-media" src="/images/hero.jpg" width="1280" height="720" alt="" />
+  <div class="hero-copy">
+    <h1>About Eleons Wiki</h1>
+    <p class="lede">An unofficial Keepers’ notebook for Eleons on Roblox — built for the searches that spiked at Beta launch.</p>
+  </div>
+</section>
+<section class="section">
+  <h2>What this site is</h2>
+  <p><strong>{escape(BRAND)}</strong> lives at <code>eleons-wiki.online</code>. It is a static fan wiki: All Eleons, tier list, type chart, starters, catching / shiny / Morfur / gym guides, Discord and Reddit pointers, and the Dec 22 · 4:00 PM EST release notes people kept Googling.</p>
+  <p>It is <strong>not</strong> an official Eleon Co. or Roblox product. When the game patches, trust your client and <a href="/discord/">official Discord</a> first.</p>
+</section>
+<section class="section">
+  <h2>How we write guides</h2>
+  <ul>
+    <li>Cross-check launch-week player guides and tool sites (Destructoid, community wikis, type-chart tools).</li>
+    <li>Watch <a href="https://www.reddit.com/r/Eleons/" rel="noopener noreferrer" target="_blank">r/Eleons</a> for pain points (catch odds, shiny grind, early walls).</li>
+    <li>Rewrite in original copy — we do not paste other sites verbatim.</li>
+    <li>Mark Beta uncertainty instead of inventing base stats.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>Illustrations</h2>
+  <p>Hero and section images on this site are original illustrative art for atmosphere. They are not official Eleon Co. key art or in-game screenshots.</p>
+  <div class="shot-strip">
+    <figure class="shot-frame"><img src="/images/icon.jpg" width="512" height="512" alt="Wiki mascot icon" loading="lazy" style="aspect-ratio:1/1;object-fit:cover" /><figcaption>Site icon</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-catch.jpg" width="1280" height="720" alt="" loading="lazy" /><figcaption>Catch mood art</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-battle.jpg" width="1280" height="720" alt="" loading="lazy" /><figcaption>Battle mood art</figcaption></figure>
+  </div>
+</section>
+<section class="section">
+  <h2>Legal</h2>
+  <p><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/copyright/">Copyright</a></p>
+</section>
 """
     return page(
         path="/about/",
-        title="About Eleons Wiki",
-        description="About Eleons Wiki — unofficial Roblox fan site on eleons-wiki.online.",
+        title="About Eleons Wiki — Unofficial Roblox Fan Site",
+        description="About Eleons Wiki on eleons-wiki.online — how we research guides, use Reddit/Discord, and stay unofficial.",
         active_nav=None,
         body=body,
         crumbs=[("/", "Home"), ("/about/", "About")],
