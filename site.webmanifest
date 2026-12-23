@@ -1,0 +1,11 @@
+{
+  "name": "Eleons Wiki",
+  "short_name": "Eleons Wiki",
+  "icons": [
+    {"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#1B4D3E",
+  "background_color": "#eef6f1",
+  "display": "standalone"
+}

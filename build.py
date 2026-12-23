@@ -194,8 +194,12 @@ def page(
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(description)}">
 <meta name="twitter:image" content="{SITE}/images/hero.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/icon.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;550;650;700&display=swap" rel="stylesheet">
@@ -207,7 +211,7 @@ def page(
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="{escape(BRAND)}">
-      <img class="brand-mark" src="/images/icon.jpg" width="36" height="36" alt="" />
+      <img class="brand-mark" src="/images/icon.png" width="36" height="36" alt="" />
       <span class="brand-name">{escape(BRAND_SHORT)}</span>
     </a>
     {desk}
